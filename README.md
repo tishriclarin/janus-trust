@@ -1,4 +1,8 @@
 # JanusTrust
+![JanusTrust banner](docs/assets/banner.svg)
+
+[Architecture and threat model](docs/architecture.md) · [Verification](docs/verification.md) · [Master plan](plans.md) · [AI execution](ai-plans.md) · [Synthetic preview](remote-app/README.md)
+
 This is not a working ChatGPT connector or a signed IPA. The iOS demo approves a local request using biometrics and opens Google's official page in the default browser, where Apple Passwords may Autofill. It does not capture credentials or give an AI access. The approval sheet identifies the local demo as the requester. Swift calls the Rust policy through a C bridge before starting biometric approval.
 
 ## Install for development

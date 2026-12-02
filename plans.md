@@ -1,7 +1,17 @@
-# Master plan
-- P01 Local iOS prototype and Rust bridge implemented. GitHub checks and physical-device verification pending.
-- P02 Human: configure Xcode signing, install on physical iPhone, verify Face ID and Apple Passwords. Depends P01.
-- P03 Human: register official OAuth client and request Business Profile API access. 
-- P04 AI: implement Rust broker with authenticated requests, signed approval, replay protection, bounded grants, audit and revocation. Depends P01.
-- P05 AI: integrate native OAuth session and secure token handling. Depends P03/P04.
-- P06 Human/AI: verify supported ChatGPT interface, test end-to-end, security review. Depends P05.
+# JanusTrust master plan
+
+Deliver a Rust-first iOS broker that lets a person see who requests access, to what destination, for what action and for how long. The first milestone is a native local approval demo with synthetic remote preview. Production acceptance requires a real authenticated request and enforcement at the provider boundary.
+
+| ID | Owner | Work and acceptance | Depends on | Schedule | Status and evidence |
+| --- | --- | --- | --- | --- | --- |
+| P01 | AI | Package Rust policy, iOS approval UI, tests and build workflow | — | Prototype | Source published, native verification pending |
+| P02 | Human device tester | Sign and install, verify biometrics, Apple Passwords, accessibility, lifecycle, upgrade and rollback | P01 | After simulator build | Pending, see docs/verification.md |
+| P03 | Human provider admin | Register OAuth client, callback and test account with approved Business Profile API access | — | Before integration | Pending |
+| P04 | AI | Authenticate callers, bind signed single-use approvals to requests and enforce expiration/revocation server-side | P01 | Broker milestone | Rust local policy only, production broker open |
+| P05 | AI | Integrate registered OAuth flow, encrypted provider tokens and authorized read-only provider operation | P03, P04 | Provider milestone | Open |
+| P06 | AI and human reviewer | Verify supported ChatGPT interface end to end, review replay, isolation, logging and release evidence | P02, P05 | Release candidate | Open |
+| P07 | AI and device tester | Deliver synthetic app-only remote rendering, test isolation, reconnect, native input and access control | P01 | Prototype | Renderer and two local server tests passed, device/SSH validation pending |
+| P08 | Owner | Confirm licensing, distribution, deployment environment and signing | P06, P07 | Before external release | Pending |
+| P09 | AI | Apply VSS-IT v1.0.0 and mobile amendment, publish architecture, threat model, branding and repository instructions | P01 | Prototype | See AGENTS.md, project.toml and docs/ |
+
+Dates for the provider review and signed release depend on external approval. Owners record the actual date, commit and build or device evidence when each milestone closes.

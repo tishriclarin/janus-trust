@@ -21,3 +21,21 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_NSFaceIDUsageDescription: Approve temporary access requests on this device.
         SWIFT_VERSION: '5.0'
+  JanusTrustUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: JanusTrust
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: solutions.visualsec.janustrust.uitests
+schemes:
+  JanusTrust:
+    build:
+      targets:
+        JanusTrust: all
+    test:
+      targets:
+        - JanusTrustUITests

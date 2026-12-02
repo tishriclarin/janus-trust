@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JanusTrust synthetic preview</title>
+<style>:root{color-scheme:light dark;font:110% system-ui}body{max-width:28rem;margin:4rem auto;padding:1rem}button,select{font:inherit;padding:.6rem;margin:.3rem}dt{font-weight:bold;margin-top:1rem}dd{margin:.2rem 0}</style>
+<main><h1>JanusTrust</h1><p>Synthetic preview</p><dl><dt>Requesting app</dt><dd>Demo client</dd><dt>Destination</dt><dd>example.invalid</dd><dt>Action</dt><dd>Review sample profile</dd></dl>
+<label>Duration <select id="duration"><option>5</option><option>15</option><option>30</option><option>60</option></select> minutes</label>
+<p><button id="approve">Simulate approval</button><button id="revoke">Revoke</button></p><output id="state" aria-live="polite">Awaiting approval</output></main>
+<script>
+let timer;
+const state = document.querySelector('#state');
+function revoke() {
+  clearTimeout(timer);
+  state.textContent = 'Awaiting approval';
+}
+document.querySelector('#approve').onclick = () => {
+  clearTimeout(timer);
+  state.textContent = 'Sample approved';
+  timer = setTimeout(revoke, Number(document.querySelector('#duration').value) * 60000);
+};
+document.querySelector('#revoke').onclick = revoke;
+document.addEventListener('visibilitychange', () => { if (document.hidden) revoke(); });
+window.addEventListener('pagehide', revoke);
+</script></html>

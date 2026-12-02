@@ -1,0 +1,8 @@
+[project]
+name = "JanusTrust"
+repository = "tishriclarin/janus-trust"
+version = "0.1.0"
+stage = "prototype"
+minimum_ios = "17.0"
+engineering_standard = "1.0.0"
+engineering_revision_date = "2026-12-02"
