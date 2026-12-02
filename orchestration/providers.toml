@@ -1,0 +1,3 @@
+primary = "chatgpt"
+optional = ["gemini", "claude"]
+external_enabled = false

@@ -20,3 +20,7 @@ Update these entries and the matching P task in the same change. Release gates a
 | A09 | P10 | Default empty UI; isolate demo behind debug launch flag; add UI regression and unsigned ARM64 build | Implemented in branch; CI pending |
 | A10 | P11 | Record signed installation and physical iPhone verification | Human dependency pending |
 | A11 | P12 | Cross-platform architecture and adapters | Deferred by owner |
+
+| A12 | P13 | Add empty native navigation and unsigned device artifact | Source change; CI pending |
+| A13 | P14 | Integrate reviewed crypto, provisioning, storage, revocation and replay protection | Open |
+| A14 | P15 | Initialize orchestration configuration; discover shared libraries | Local bootstrap; shared engine pending |

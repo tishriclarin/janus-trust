@@ -9,6 +9,16 @@ final class ApprovalTests: XCTestCase {
         XCTAssertFalse(app.buttons["Approve with Face ID"].exists)
     }
 
+    func testManagementEmptyStates() {
+        let app = XCUIApplication()
+        app.launch()
+        let link = app.buttons["module-registered-applications"]
+        if !link.isHittable { app.swipeUp() }
+        XCTAssertTrue(link.waitForExistence(timeout: 5))
+        link.tap()
+        XCTAssertTrue(app.staticTexts["No registered applications"].waitForExistence(timeout: 5))
+    }
+
     func testRequesterAndRevocationAreVisible() {
         let app = XCUIApplication()
         app.launchArguments = ["--synthetic-demo"]

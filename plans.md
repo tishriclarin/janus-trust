@@ -22,3 +22,8 @@ Dates for the provider review and signed release depend on external approval. Ow
 | P10 | AI | Empty default iOS UI; synthetic demo debug-only; no provisioned identities or grants; compile simulator and ARM64 device target | P01 | Current | Source changes submitted; fresh CI pending |
 | P11 | Human | Sign, install and verify empty state on iPhone | P10 | After CI | Pending |
 | P12 | AI | Android, macOS, Windows, Linux adapters using shared Rust policy | P04 | Deferred by owner | Not started; no current compilation required |
+
+## Current acceptance expansion
+| P13 | AI | Native empty management modules and unsigned IPA artifact | P10 | Current | Source change; CI pending |
+| P14 | AI | Independent cryptographic trust, key custody, replay and encrypted persistence | P04 | Current | Open; no production access |
+| P15 | AI | Orchestration bootstrap and reusable library discovery | P09 | Current | Local configuration; shared engine pending |

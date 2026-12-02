@@ -13,6 +13,7 @@ import AuthenticationServices
     } }
 }
 
+#if DEBUG
 struct BrokerView: View {
     @State private var attempt: UUID?
     @State private var minutes = 15
@@ -66,6 +67,8 @@ struct BrokerView: View {
     }
 }
 
+#endif
+
 struct UnprovisionedView: View {
     var body: some View {
         NavigationStack {
@@ -80,6 +83,58 @@ struct UnprovisionedView: View {
                     LabeledContent("Connected accounts", value: "0")
                     LabeledContent("Active grants", value: "0")
                     LabeledContent("Provisioned identities", value: "0")
+                }
+                Section("Management") {
+                    NavigationLink("Registered applications") {
+                        Form {
+                            Section { Text("No registered applications"); Text("Application registration requires independently verified identity provisioning.").foregroundStyle(.secondary) }
+                        }.navigationTitle("Registered applications")
+                    }.accessibilityIdentifier("module-registered-applications")
+                    NavigationLink("Connected accounts") {
+                        Form {
+                            Section { Text("No connected accounts"); Text("Provider OAuth registration is required before connecting accounts.").foregroundStyle(.secondary) }
+                        }.navigationTitle("Connected accounts")
+                    }.accessibilityIdentifier("module-connected-accounts")
+                    NavigationLink("Authorization requests") {
+                        Form {
+                            Section { Text("No authorization requests"); Text("Requests from unverified applications are denied.").foregroundStyle(.secondary) }
+                        }.navigationTitle("Authorization requests")
+                    }.accessibilityIdentifier("module-authorization-requests")
+                    NavigationLink("Active sessions and grants") {
+                        Form {
+                            Section { Text("No active sessions or grants"); Text("No access is granted by default.").foregroundStyle(.secondary) }
+                        }.navigationTitle("Active sessions and grants")
+                    }.accessibilityIdentifier("module-active-sessions-and-grants")
+                    NavigationLink("Trusted identities") {
+                        Form {
+                            Section { Text("No trusted identities"); Text("Trust roots must be independently verified.").foregroundStyle(.secondary) }
+                        }.navigationTitle("Trusted identities")
+                    }.accessibilityIdentifier("module-trusted-identities")
+                    NavigationLink("Certificates and encryption keys") {
+                        Form {
+                            Section { Text("No provisioned keys or certificates"); Text("Provider TLS does not establish application identity.").foregroundStyle(.secondary) }
+                        }.navigationTitle("Certificates and encryption keys")
+                    }.accessibilityIdentifier("module-certificates-and-encryption-keys")
+                    NavigationLink("Network whitelisting") {
+                        Form {
+                            Section { Text("No network rules"); Text("External access is disabled.").foregroundStyle(.secondary) }
+                        }.navigationTitle("Network whitelisting")
+                    }.accessibilityIdentifier("module-network-whitelisting")
+                    NavigationLink("Security policies") {
+                        Form {
+                            Section { Text("Default deny"); Text("No policy can grant access before secure provisioning.").foregroundStyle(.secondary) }
+                        }.navigationTitle("Security policies")
+                    }.accessibilityIdentifier("module-security-policies")
+                    NavigationLink("Activity and audit logs") {
+                        Form {
+                            Section { Text("No recorded activity"); Text("No external access has been enabled.").foregroundStyle(.secondary) }
+                        }.navigationTitle("Activity and audit logs")
+                    }.accessibilityIdentifier("module-activity-and-audit-logs")
+                    NavigationLink("Settings") {
+                        Form {
+                            Section { Text("Unprovisioned"); Text("No production endpoint or account is configured.").foregroundStyle(.secondary) }
+                        }.navigationTitle("Settings")
+                    }.accessibilityIdentifier("module-settings")
                 }
                 Section("Security") {
                     Text("No credentials or production keys are configured.")
