@@ -15,3 +15,10 @@ Deliver a Rust-first iOS broker that lets a person see who requests access, to w
 | P09 | AI | Apply VSS-IT v1.0.0 and mobile amendment, publish architecture, threat model, branding and repository instructions | P01 | Prototype | See AGENTS.md, project.toml and docs/ |
 
 Dates for the provider review and signed release depend on external approval. Owners record the actual date, commit and build or device evidence when each milestone closes.
+
+## iOS-first scope update — 2026-12-02
+| ID | Owner | Work and acceptance | Depends on | Schedule | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| P10 | AI | Empty default iOS UI; synthetic demo debug-only; no provisioned identities or grants; compile simulator and ARM64 device target | P01 | Current | Source changes submitted; fresh CI pending |
+| P11 | Human | Sign, install and verify empty state on iPhone | P10 | After CI | Pending |
+| P12 | AI | Android, macOS, Windows, Linux adapters using shared Rust policy | P04 | Deferred by owner | Not started; no current compilation required |
