@@ -4,7 +4,7 @@ Deliver a Rust-first iOS broker that lets a person see who requests access, to w
 
 | ID | Owner | Work and acceptance | Depends on | Schedule | Status and evidence |
 | --- | --- | --- | --- | --- | --- |
-| P01 | AI | Package Rust policy, iOS approval UI, tests and build workflow | — | Prototype | Source published, native verification pending |
+| P01 | AI | Package Rust policy, iOS approval UI, tests and build workflow | — | Prototype | Simulator build and UI test passed in [GitHub Actions run 46895782352](https://github.com/tishriclarin/janus-trust/actions/runs/46895782352) |
 | P02 | Human device tester | Sign and install, verify biometrics, Apple Passwords, accessibility, lifecycle, upgrade and rollback | P01 | After simulator build | Pending, see docs/verification.md |
 | P03 | Human provider admin | Register OAuth client, callback and test account with approved Business Profile API access | — | Before integration | Pending |
 | P04 | AI | Authenticate callers, bind signed single-use approvals to requests and enforce expiration/revocation server-side | P01 | Broker milestone | Rust local policy only, production broker open |
