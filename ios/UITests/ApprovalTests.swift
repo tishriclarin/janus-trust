@@ -9,6 +9,17 @@ final class ApprovalTests: XCTestCase {
         XCTAssertFalse(app.buttons["Approve with Face ID"].exists)
     }
 
+    #if !DEBUG
+    func testReleaseIgnoresDemoArgument() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--synthetic-demo"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["Not configured"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Approve with Face ID"].exists)
+    }
+
+    #endif
+
     func testManagementEmptyStates() {
         let app = XCUIApplication()
         app.launch()
@@ -19,6 +30,7 @@ final class ApprovalTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["No registered applications"].waitForExistence(timeout: 5))
     }
 
+    #if DEBUG
     func testRequesterAndRevocationAreVisible() {
         let app = XCUIApplication()
         app.launchArguments = ["--synthetic-demo"]
@@ -29,4 +41,5 @@ final class ApprovalTests: XCTestCase {
         app.buttons["Revoke local approval"].tap()
         XCTAssertTrue(app.staticTexts["No authorization granted"].exists)
     }
+    #endif
 }

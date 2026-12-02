@@ -18,7 +18,7 @@ Update these entries and the matching P task in the same change. Release gates a
 | ID | Master task | Work and acceptance | Status |
 | --- | --- | --- | --- |
 | A09 | P10 | Default empty UI; isolate demo behind debug launch flag; add UI regression and unsigned ARM64 build | Simulator and ARM64 compilation passed in run 46911345625; packaging verification in progress |
-| A10 | P11 | Record signed installation and physical iPhone verification | Human dependency pending |
+| A10 | P11 | Record signed installation and physical iPhone verification using ios/package-development.sh; signed export requires team Mac and paired device | Human dependency pending |
 | A11 | P12 | Cross-platform architecture and adapters | Deferred by owner |
 
 | A12 | P13 | Add empty native navigation and unsigned device artifact | Corrected ARM64 packaging check after run 46911345625; artifact verification in progress |

@@ -20,7 +20,7 @@ Dates for the provider review and signed release depend on external approval. Ow
 | ID | Owner | Work and acceptance | Depends on | Schedule | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | P10 | AI | Empty default iOS UI; synthetic demo debug-only; no provisioned identities or grants; compile simulator and ARM64 device target | P01 | Current | Simulator and ARM64 compilation passed in run 46911345625; packaging verification in progress |
-| P11 | Human | Sign, install and verify empty state on iPhone | P10 | After CI | Pending |
+| P11 | Human | Sign, install and verify empty state on iPhone using ios/package-development.sh; signed export requires team Mac and paired device | P10 | After CI | Pending |
 | P12 | AI | Android, macOS, Windows, Linux adapters using shared Rust policy | P04 | Deferred by owner | Not started; no current compilation required |
 
 ## Current acceptance expansion
