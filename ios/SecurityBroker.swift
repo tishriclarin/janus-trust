@@ -3,7 +3,14 @@ import LocalAuthentication
 import AuthenticationServices
 
 @main struct SecurityBrokerApp: App {
-    var body: some Scene { WindowGroup { BrokerView() } }
+    var body: some Scene { WindowGroup {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--synthetic-demo") { BrokerView() }
+        else { UnprovisionedView() }
+        #else
+        UnprovisionedView()
+        #endif
+    } }
 }
 
 struct BrokerView: View {
@@ -55,6 +62,29 @@ struct BrokerView: View {
                 attempt = nil
                 if approved && scenePhase != .background { expiry = Date().addingTimeInterval(Double(seconds)); status = "Local demo approved; no external access granted" }
             } catch { guard attempt == id else { return }; revoke(); status = "Approval cancelled or denied" }
+        }
+    }
+}
+
+struct UnprovisionedView: View {
+    var body: some View {
+        NavigationStack {
+            List {
+                Section("Broker status") {
+                    Label("Not configured", systemImage: "lock.shield")
+                    Text("No authorization granted")
+                    Text("External access is disabled until secure provisioning is implemented and approved.")
+                }
+                Section("Registry") {
+                    LabeledContent("Registered applications", value: "0")
+                    LabeledContent("Connected accounts", value: "0")
+                    LabeledContent("Active grants", value: "0")
+                    LabeledContent("Provisioned identities", value: "0")
+                }
+                Section("Security") {
+                    Text("No credentials or production keys are configured.")
+                }
+            }.navigationTitle("Janus Trust")
         }
     }
 }
