@@ -1,0 +1,11 @@
+# JanusTrust
+This is not a working ChatGPT connector or a signed IPA. The iOS demo approves a local request using biometrics and opens Google's official page in the default browser, where Apple Passwords may Autofill. It does not capture credentials or give an AI access. The approval sheet identifies the local demo as the requester. Swift calls the Rust policy through a C bridge before starting biometric approval.
+
+## Install for development
+On a Mac with Xcode, XcodeGen and Rust installed, run `rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios`. Then run `cd ios && xcodegen generate`, open JanusTrust.xcodeproj, select your signing team and unique bundle identifier, connect your iPhone, enable Developer Mode if prompted and run on the device. In iOS Settings > General > AutoFill & Passwords select Apple Passwords. No jailbreak or password export needed.
+
+## Production architecture
+Use ASWebAuthenticationSession only with a registered OAuth client, provider-approved callback, state, PKCE and proper issuer/audience verification. Keep provider tokens isolated in a trusted broker, never in AI prompts or tool output. A task-scoped grant authorizes only broker API operations, not arbitrary browsing. No cookie export or session transfer. Broker-side expiration and revocation deny future requests; provider-side revocation is separate. Do not retain refresh tokens unless explicitly required and approved. Use official service APIs, including Google Business Profile API if access is approved. ChatGPT integration requires an available supported client interface; not implemented. A generic website with no delegated API is not supported by this architecture.
+
+## Validation
+Run `cargo test --manifest-path core/Cargo.toml` on a Rust development machine. iOS build, signing and real device tests are pending. Linux cannot compile SwiftUI or sign an IPA. No network server, token handling, or remote access implemented in this prototype.
