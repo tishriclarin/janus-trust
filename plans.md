@@ -19,11 +19,11 @@ Dates for the provider review and signed release depend on external approval. Ow
 ## iOS-first scope update — 2026-12-02
 | ID | Owner | Work and acceptance | Depends on | Schedule | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| P10 | AI | Empty default iOS UI; synthetic demo debug-only; no provisioned identities or grants; compile simulator and ARM64 device target | P01 | Current | Source changes submitted; fresh CI pending |
+| P10 | AI | Empty default iOS UI; synthetic demo debug-only; no provisioned identities or grants; compile simulator and ARM64 device target | P01 | Current | Simulator and ARM64 compilation passed in run 46911345625; packaging verification in progress |
 | P11 | Human | Sign, install and verify empty state on iPhone | P10 | After CI | Pending |
 | P12 | AI | Android, macOS, Windows, Linux adapters using shared Rust policy | P04 | Deferred by owner | Not started; no current compilation required |
 
 ## Current acceptance expansion
-| P13 | AI | Native empty management modules and unsigned IPA artifact | P10 | Current | Source change; CI pending |
+| P13 | AI | Native empty management modules and unsigned IPA artifact | P10 | Current | Corrected ARM64 packaging check after run 46911345625; artifact verification in progress |
 | P14 | AI | Independent cryptographic trust, key custody, replay and encrypted persistence | P04 | Current | Open; no production access |
 | P15 | AI | Orchestration bootstrap and reusable library discovery | P09 | Current | Local configuration; shared engine pending |
