@@ -1,0 +1,2 @@
+stages = ["inspect", "implement", "review", "verify", "owner-approval"]
+require_evidence = true

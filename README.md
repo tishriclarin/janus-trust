@@ -13,3 +13,6 @@ Use ASWebAuthenticationSession only with a registered OAuth client, provider-app
 
 ## Validation
 Run `cargo test --manifest-path core/Cargo.toml` on a Rust development machine. The Rust tests, preview tests, simulator build and requester/revocation UI test passed in [GitHub Actions run 46895782352](https://github.com/tishriclarin/janus-trust/actions/runs/46895782352). Signing and real-device verification remain open. Linux cannot compile SwiftUI or sign an IPA. No network server, token handling, or remote access implemented in this prototype.
+
+## iOS-first unprovisioned build
+Default launch has no registered applications, accounts, grants or provisioned identities. The synthetic demo is available only in Debug with `--synthetic-demo`. Production provisioning, provider integration and independent payload encryption are not implemented. Android and desktop compilation are deferred. The CI workflow also builds an unsigned generic iOS device target; signing and real device tests are separate.

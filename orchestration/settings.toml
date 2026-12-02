@@ -1,0 +1,3 @@
+project = "janus-trust"
+mode = "local"
+external_processing = false

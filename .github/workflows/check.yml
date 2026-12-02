@@ -14,10 +14,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: brew install xcodegen
-      - run: rustup target add aarch64-apple-ios-sim x86_64-apple-ios
+      - run: rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
       - working-directory: ios
         run: |
           xcodegen generate
           xcodebuild -scheme JanusTrust -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -scheme JanusTrust -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/janus-device" CODE_SIGNING_ALLOWED=NO build
+          mkdir -p "$RUNNER_TEMP/janus-unsigned/Payload"
+          cp -R "$RUNNER_TEMP/janus-device/Build/Products/Release-iphoneos/JanusTrust.app" "$RUNNER_TEMP/janus-unsigned/Payload/"
+          xcrun lipo "$RUNNER_TEMP/janus-unsigned/Payload/JanusTrust.app/JanusTrust" -verify_arch arm64
+          (cd "$RUNNER_TEMP/janus-unsigned" && zip -qry "$RUNNER_TEMP/JanusTrust-unsigned.ipa" Payload)
           DEVICE=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for runtime,devices in json.load(sys.stdin)["devices"].items() if ".iOS-" in runtime for d in devices if d["name"].startswith("iPhone")))')
           xcodebuild -scheme JanusTrust -destination "platform=iOS Simulator,id=$DEVICE" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
+          xcodebuild -scheme JanusTrust -configuration Release -destination "platform=iOS Simulator,id=$DEVICE" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JanusTrust-unsigned-ios
+          path: ${{ runner.temp }}/JanusTrust-unsigned.ipa
+          if-no-files-found: error

@@ -14,3 +14,13 @@
 For A03, register a requester identity independently of request content. Bind the subject, provider account, action, expiry and one-time request ID at both approval and execution. Exercise duplicate callbacks, concurrent grant use and revocation. For A04, introduce persistence only after a key custody design and provider registration are available. For A05, use a dedicated test account and exercise one authorized operation followed by attempts after expiry and explicit revoke. Record outcomes before enabling production traffic.
 
 Update these entries and the matching P task in the same change. Release gates and test commands are in docs/verification.md.
+
+| ID | Master task | Work and acceptance | Status |
+| --- | --- | --- | --- |
+| A09 | P10 | Default empty UI; isolate demo behind debug launch flag; add UI regression and unsigned ARM64 build | Verified ARM64 Release build and three Debug plus three Release simulator tests in [run 46913167436](https://github.com/tishriclarin/janus-trust/actions/runs/46913167436) |
+| A10 | P11 | Record signed installation and physical iPhone verification using ios/package-development.sh; signed export requires team Mac and paired device | Human dependency pending |
+| A11 | P12 | Cross-platform architecture and adapters | Deferred by owner |
+
+| A12 | P13 | Add empty native navigation and unsigned device artifact | [Unsigned device IPA](https://github.com/tishriclarin/janus-trust/actions/runs/46913167436/artifacts/15622624242) published for 14859d9; signing and physical verification pending |
+| A13 | P14 | Integrate reviewed crypto, provisioning, storage, revocation and replay protection | Open |
+| A14 | P15 | Initialize orchestration configuration; discover shared libraries | Local bootstrap; shared engine pending |
