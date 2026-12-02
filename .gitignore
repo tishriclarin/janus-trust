@@ -1,0 +1,4 @@
+core/target/
+ios/*.xcodeproj/
+DerivedData/
+.DS_Store

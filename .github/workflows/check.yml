@@ -1,0 +1,20 @@
+name: JanusTrust checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --locked --manifest-path core/Cargo.toml
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: rustup target add aarch64-apple-ios-sim x86_64-apple-ios
+      - working-directory: ios
+        run: |
+          xcodegen generate
+          xcodebuild -scheme JanusTrust -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
